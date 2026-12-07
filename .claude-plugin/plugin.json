@@ -1,6 +1,6 @@
 {
   "name": "flow",
-  "version": "0.1.0",
+  "version": "1.1.0",
   "description": "Spec-driven feature and defect workflow for Claude Code. The skills own the phases; each project's CLAUDE.md says what every phase means there.",
   "author": {
     "name": "Mauricio Figueroa",

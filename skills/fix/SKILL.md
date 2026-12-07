@@ -17,8 +17,8 @@ The user has run `/flow:fix $ARGUMENTS`. If `$ARGUMENTS` is empty, show the usag
 
 Same gate as `/flow:implement`. Read the root `CLAUDE.md` section `## Workflow contract` and each repo's `CLAUDE.md`. Stop if any of these is missing, empty or a `<TODO>` placeholder, list the gaps in a table, and tell the user to run `/flow:init`:
 
-- Root: Specs directory, Read first, Issue tracker, Repos, Phases, After implementation.
-- Every repo in scope: `## Git workflow`, `## Test`, `## Version bump`, `## Release notes`.
+- Root: Specs directory, Read first, Issue tracker, Code host, Integrations, Closing an issue, Repos, Phases, After implementation.
+- Every repo in scope: `## Git workflow`, `## Test`, `## Version bump`, `## Release notes`, and a method for every integration operation that repo needs (its own override, else the root table).
 
 When it passes, read every file under `Read first` in parallel.
 
@@ -26,7 +26,7 @@ When it passes, read every file under `Read first` in parallel.
 
 A bare number or `#number` is an issue; anything else is the description, used verbatim.
 
-**Issue path.** `gh issue view <n> --repo <issue tracker> --json title,body,labels,type`. Title and body are the description. If the issue is not typed or labelled as a bug, proceed but tell the user about the mismatch. Add the `in-progress` label (create it if needed; if that fails, log and continue). If the issue cannot be read, stop and report.
+**Issue path.** Needs a tracker other than `none`. Run the `read issue` operation by its mapped method (`cli:`, `mcp:` or `manual`). Title and body are the description. If the issue is not typed or labelled as a bug, proceed but tell the user about the mismatch. Mark it in progress with the `mark in progress` operation; if that fails, log and continue. If the issue cannot be read, stop and report.
 
 **Plaintext path.** No issue to label. The write-up happens in the final phase.
 
@@ -59,13 +59,13 @@ In each repo in scope:
 
 Where more than one repo is in scope, run the loop in each; neither blocks the other. If more than one client implements the same rule, compare any number, sign, ordering or flag a user could expect to match across them and flag any quiet disagreement before documenting.
 
-Apply each repo's `## Version bump` and author release notes per `## Release notes`. **Author them; never publish them.** Follow its `## Git workflow` exactly for committing, pushing and PRs.
+Apply each repo's `## Version bump` and author release notes per `## Release notes`. **Author them; never publish them.** Follow its `## Git workflow` exactly for committing, pushing and landing, using the `open PR`, `update PR` and `enable auto-merge` operations by their mapped methods; for `manual`, tell the user what to do and wait.
 
 ## Phase 4 — Document and close
 
 - **Feature doc.** If the fixed area has a spec under the specs directory, append a dated `## Change log` entry: what was wrong, the root cause, what changed, and the author handle. Do not create a new spec for a defect. If no single spec fits, skip this.
 - **Project docs.** Update anything under `After implementation` that the fix invalidated.
-- **Issue.** Same mechanics as `/flow:implement`: closing keywords in a PR body do nothing across repositories; put `Closes https://github.com/<owner>/<repo>/issues/<n>` in the commit of the repo that lands last and `Refs <full URL>` in earlier ones. Before finishing, check `gh issue view <n> --repo <issue tracker> --json state,labels`; if it is open with every PR merged, close it with a comment giving the root cause and fix. Remove `in-progress` however it closed.
+- **Issue.** Same mechanics as `/flow:implement`: close it the way the contract's `Closing an issue` says (commit keyword in the commit of the repo that lands last, with references-only earlier; the `close issue` operation; or manual), never assume a mechanism the contract does not state, and note that a closing keyword in a PR body does nothing across repositories. Before finishing, read the issue back with the `read issue` operation. If it is open with every PR merged, close it with a comment giving the root cause and fix, and clear the in-progress marker however it closed. Never report an issue closed without reading it back.
 - **Plaintext path.** There is no issue, so confirm with the user that the reported symptom is gone, restating what changed in plain terms.
 
 End with a short summary and a tree of every file modified, created or deleted, by repo.

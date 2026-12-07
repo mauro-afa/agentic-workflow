@@ -8,6 +8,14 @@
 - **Commit rules:** `type: summary` messages (`feat`, `fix`, `docs`, `chore`). No AI attribution trailers.
 - Never commit to `main` or use `git add -A`.
 
+### Integrations
+
+Overrides the root table for this repo only (optional):
+
+| Operation | Method | Notes |
+|---|---|---|
+| enable auto-merge | `n/a` | this repo is merged by hand |
+
 ## Test
 
 - **Build:** `make build`. **Test:** `make test`.
