@@ -1,0 +1,10 @@
+{
+  "name": "flow",
+  "version": "0.1.0",
+  "description": "Spec-driven feature and defect workflow for Claude Code. The skills own the phases; each project's CLAUDE.md says what every phase means there.",
+  "author": {
+    "name": "Mauricio Figueroa",
+    "url": "https://github.com/mauro-afa"
+  },
+  "repository": "https://github.com/mauro-afa/agentic-workflow"
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "agentic-workflow",
+  "description": "Spec-driven feature and defect workflow skills for Claude Code.",
+  "owner": {
+    "name": "Mauricio Figueroa",
+    "url": "https://github.com/mauro-afa"
+  },
+  "plugins": [
+    {
+      "name": "flow",
+      "description": "/flow:spec, /flow:implement and /flow:fix: a phased, spec-first workflow driven by each project's CLAUDE.md.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}
