@@ -63,7 +63,7 @@ If more than one client implements the same rule, compare any number, sign, orde
 
 ## Step 7 — Phase 5: Document
 
-**Feature spec.** Set `## Status` to `implemented`, fill `## Implementation notes` (key files, patterns, non-obvious decisions), and append a dated `## Change log` entry with the author handle from the contract (or `git config user.name`).
+**Feature spec.** Only when the spec is a file (the file path in Step 1, or a tracker of `none`): set `## Status` to `implemented`, fill `## Implementation notes` (key files, patterns, non-obvious decisions), and append a dated `## Change log` entry with the author handle from the contract (or `git config user.name`). When the spec is an issue in a tracker (GitHub, Bitbucket or any other), the issue is the record: write no spec file, and put the implementation notes in the issue's closing comment instead (see **Issue** below).
 
 **Project docs.** Update every file named under `After implementation` that this feature invalidated. Leave the rest alone. A stale doc is worse than none.
 
@@ -74,8 +74,8 @@ If more than one client implements the same rule, compare any number, sign, orde
 - **GitHub, including Enterprise**: the cross-repository form is `Closes https://<host>/<owner>/<repo>/issues/<n>` in a commit message, honoured once that commit reaches its repo's default branch. A bare `#<n>` resolves inside the commit's own repo.
 - If the last repo merges manually, the issue closes only when the user merges it. Say so in the final report, and verify later if the user says it merged.
 
-Before finishing, read the issue back with the `read issue` operation. If it is still open and every PR has merged, close it (with `comment on issue`, summarising what shipped and any behaviour worth reviewing, then `close issue`), then clear the in-progress marker however it closed; if that fails, log it and go on. Never report an issue as closed without having read it back.
+Before finishing, read the issue back with the `read issue` operation. If it is still open and every PR has merged, close it (with `comment on issue`, summarising what shipped, the key files, any non-obvious decision and any behaviour worth reviewing, then `close issue`), then clear the in-progress marker however it closed; if that fails, log it and go on. Never report an issue as closed without having read it back. When the spec was an issue, post the implementation notes as a comment with `comment on issue` even if the closing keyword already closed it, so the notes are not lost.
 
-When the input was an issue, create `<specs directory>/<derived-name>.md` at the end with Status `implemented`, the issue body as the Overview, and the notes and change log filled in, so the local record matches the file workflow.
+When the input was an issue in a tracker, do not create a file in the specs directory: the issue and its closing comment are the record. Only create `<specs directory>/<derived-name>.md` (Status `implemented`, the issue body as the Overview, notes and change log filled in) when the project's tracker is `none`.
 
 End with a short summary of what changed and a tree of every file modified, created or deleted, by repo.
